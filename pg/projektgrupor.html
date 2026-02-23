@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Shop World</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+  
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: white;
+      transition: 0.3s;
+      display: flex;
+      justify-content: center;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    h2 {
+      color: #ff914d;
+      margin-top: 0;
+    }
+
+    .section {
+      background: white;
+      padding: 20px;
+      margin: 15px auto;
+      border-radius: 6px;
+    }
+
+
+
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .card {
+      background: #fff3e6;
+      padding: 15px;
+      border-radius: 8px;
+      width: 250px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #ddd;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card button {
+      background: #ff914d;
+      color: white;
+      border: none;
+      padding: 8px;
+      border-radius: 5px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+
+    th {
+      background: #ff914d;
+      color: white;
+    }
+
+    details {
+      background: #fff3e6;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+    }
+
+    input, textarea {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    input[type="submit"] {
+      background: #ff914d;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+
+
+
+
+
+
+
+    .dark-mode {
+      background: #222;
+      color: white;
+    }
+
+    .dark-mode .section {
+      background: #333;
+    }
+
+    .dark-mode .card {
+      background: #444;
+    }
+
+    .dark-mode h2 {
+      color: #ffa366;
+    }
+
+
+
+
+
+    .gallery img {
+      width: 23%;
+      height: 200px;
+      background: #ddd;
+      border-radius: 6px;
+    }
+
+
+
+
+    .signup-container {
+      background: #fff3e6;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 350px;
+      margin: auto;
+    }
+
+    .input-container {
+      border: 1px solid #ff914d;
+      padding: 10px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .password-input {
+      border: none;
+      outline: none;
+      font-size: 18px;
+      width: 80%;
+      background: transparent;
+    }
+
+    .btn-generate {
+      background: #ff914d;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+
+    .btn-generate:hover {
+      background: #ff7a26;
+    }
+
+
+
+
+
+
+    .alert-fixed {
+      position: fixed;
+      top: 20px;
+      z-index: 1000;
+    }
+
+    .alert-container {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: lightgreen;
+      padding: 10px;
+      border-radius: 6px;
+      transition: 0.4s;
+    }
+
+    .alert-container.active {
+      right: -300px;
+    }
+
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ff914d;
+      color: white;
+      padding: 15px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      margin-right: 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    button {
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <div id="pageAlert" class="alert alert-success alert-fixed fade show" style="display:none;">
+    Welcome to Pet Shop World!
+  </div>
+  <div id="signupAlert" class="alert alert-info alert-fixed fade show" style="display:none;">
+    Account created successfully!
+  </div>
+
+  <div class="wrapper">
+
+    <header>
+      <h1>Pet Shop World</h1>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#shop">Shop</a>
+        <a href="#adopt">Adopt</a>
+        <a href="#vet">Veterinary</a>
+        <a href="#stray">Stray</a>
+        <a href="#signup">Sign Up</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button onclick="toggleDarkMode()">Dark Mode</button>
+    </header>
+
+
+
+
+    <section class="section" id="about">
+      <h2>About Pets</h2>
+      <div class="grid">
+        <img src="p7.jpg" width="100%">
+      </div>
+      <p>Pets are loyal companions that bring happiness into our lives. Dogs, cats, birds and rabbits become part of our family.</p>
+    </section>
+
+
+
+
+    <section class="section" id="shop">
+      <h2>Pet Shop</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="p1.jpg">
+          <h3>Dog Food</h3>
+          <p>Healthy food for your dog.</p>
+          <button onclick="alert('Dog Food added to cart!')">Add to Cart</button>
+        </div>
+        <div class="card">
+          <img src="p2.jpg">
+          <h3>Cat Toys</h3>
+          <p>Fun toys for cats.</p>
+          <button onclick="alert('Cat Toys added to cart!')">Add to Cart</button>
+        </div>
+        <div class="card">
+          <img src="p3.jpg">
+          <h3>Pet Beds</h3>
+          <p>Comfortable beds.</p>
+          <button onclick="alert('Pet Beds added to cart!')">Add to Cart</button>
+        </div>
+        <div class="card">
+          <img src="p4.jpg">
+          <h3>Accessories</h3>
+          <p>Collars, bowls and more.</p>
+          <button onclick="alert('Accessories added to cart!')">Add to Cart</button>
+        </div>
+        <div class="card">
+          <img src="p5.jpg">
+          <h3>Bird Cages</h3>
+          <p>A comfy, safe home for your feathered friend.</p>
+          <button onclick="alert('Bird Cages added to cart!')">Add to Cart</button>
+        </div>
+        <div class="card">
+          <img src="p6.jpg">
+          <h3>Aquariums</h3>
+          <p>Bring a peaceful underwater world home.</p>
+          <button onclick="alert('Aquariums added to cart!')">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+
+
+
+    <section class="section" id="adopt">
+      <h2>Adopt a Pet</h2>
+      <button onclick="filterPets('all')">All</button>
+      <button onclick="filterPets('dog')">Dogs</button>
+      <button onclick="filterPets('cat')">Cats</button>
+      <button onclick="filterPets('bird')">Birds</button>
+      <button onclick="filterPets('rabbit')">Rabbits</button>
+
+      <div class="grid">
+        <div class="card dog"><img src="d1.jpg" alt="Golden Retriever"><h3>Golden Retriever</h3><button onclick="adoptPet('Golden Retriever')">Adopt</button></div>
+        <div class="card dog"><img src="d2.jpg" alt="Husky"><h3>Husky</h3><button onclick="adoptPet('Husky')">Adopt</button></div>
+        <div class="card cat"><img src="d3.jpg" alt="Persian Cat"><h3>Persian Cat</h3><button onclick="adoptPet('Persian Cat')">Adopt</button></div>
+        <div class="card bird"><img src="d4.jpg" alt="Budgerigar"><h3>Budgerigar</h3><button onclick="adoptPet('Budgerigar')">Adopt</button></div>
+        <div class="card dog"><img src="d5.jpg" alt="Doberman"><h3>Doberman</h3><button onclick="adoptPet('Doberman')">Adopt</button></div>
+        <div class="card bird"><img src="d6.jpg" alt="Canary"><h3>Canary</h3><button onclick="adoptPet('Canary')">Adopt</button></div>
+        <div class="card cat"><img src="d7.jfif" alt="British Shorthair"><h3>British Shorthair</h3><button onclick="adoptPet('British Shorthair')">Adopt</button></div>
+        <div class="card dog"><img src="d8.jfif" alt="French Bulldog"><h3>French Bulldog</h3><button onclick="adoptPet('French Bulldog')">Adopt</button></div>
+        <div class="card rabbit"><img src="d9.jpg" alt="Lionhead Rabbit"><h3>Lionhead Rabbit</h3><button onclick="adoptPet('Lionhead Rabbit')">Adopt</button></div>
+        <div class="card bird"><img src="d10.jpg" alt="Parrot"><h3>Parrot</h3><button onclick="adoptPet('Parrot')">Adopt</button></div>
+        <div class="card dog"><img src="d11.jpg" alt="German Shepherd"><h3>German Shepherd</h3><button onclick="adoptPet('German Shepherd')">Adopt</button></div>
+        <div class="card rabbit"><img src="d12.jpg" alt="White Rabbit"><h3>White Rabbit</h3><button onclick="adoptPet('White Rabbit')">Adopt</button></div>
+      </div>
+
+      <p id="adoptMessage" class="hidden"></p>
+      <p id="counter">Total Adoptions: 0</p>
+      <h3 id="slideshow"></h3>
+    </section>
+
+
+
+
+    <section class="section" id="vet">
+      <h2>Veterinary Services</h2>
+      <table>
+        <tr><th>Service</th><th>Price</th></tr>
+        <tr><td>Vaccination</td><td>30€</td></tr>
+        <tr><td>Check-up</td><td>20€</td></tr>
+        <tr><td>X-Ray</td><td>100€</td></tr>
+        <tr><td>Bloodwork</td><td>60€</td></tr>
+        <tr><td>Allergy Testing</td><td>180€</td></tr>
+        <tr><td>Orthopedic Surgery</td><td>700€</td></tr>
+        <tr><td>Other Surgeries</td><td>150€</td></tr>
+      </table>
+    </section>
+
+
+
+
+
+    <section class="section" id="location">
+      <h2>Our Location</h2>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3068.123456789!2d21.123456!3d42.123456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12345abcde!2sPet%20Shop%20World!5e0!3m2!1sen!2s!4v1234567890"
+        width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+
+
+
+
+
+
+
+    <section class="section" id="stray">
+      <h2>Stray Animals</h2>
+      <div class="grid gallery">
+        <img src="q1.jpg" alt="Stray 1">
+        <img src="q2.jpg" alt="Stray 2">
+        <img src="q3.jpg" alt="Stray 3">
+        <img src="q4.jpg" alt="Stray 4">
+      </div>
+      <details>
+        <summary>Why help stray animals?</summary>
+        Stray animals need food, shelter and medical care.
+      </details>
+      <details>
+        <summary>How can you help?</summary>
+        You can adopt, donate or volunteer.
+      </details>
+    </section>
+
+
+
+
+
+
+    <section class="section" id="signup">
+      <h2>Create an Account</h2>
+      <div class="signup-container">
+        <h3>Generate a Password</h3>
+        <div class="input-container">
+          <input type="text" id="generatedPassword" class="password-input" placeholder="Click Generate" readonly>
+          <i class="far fa-copy"></i>
+        </div>
+        <button class="btn-generate">Generate Password</button>
+
+        <h3>Sign Up</h3>
+        <form onsubmit="return createAccount()">
+          <input type="text" id="signupName" placeholder="Your Name" required>
+          <input type="email" id="signupEmail" placeholder="Your Email" required>
+          <input type="password" id="signupPassword" placeholder="Password" required>
+          <br>
+          <input type="submit" value="Create Account">
+        </form>
+        <p id="signupMessage" class="hidden"></p>
+      </div>
+      <div class="alert-container active">Password Copied!</div>
+    </section>
+
+
+
+
+
+
+    <section class="section" id="contact">
+      <h2>Contact Us</h2>
+      <form onsubmit="return sendMessage()">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <br>
+        <textarea placeholder="Your Message" required></textarea>
+        <br>
+        <input type="submit" value="Send Message">
+      </form>
+    </section>
+
+
+
+
+
+    <footer class="section text-center">
+      2026 Pet Shop Project - Made by Melisa Sejdiu & Erina Bejta
+    </footer>
+  </div>
+
+
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+
+
+
+
+    let adoptionCount = 0;
+
+    function adoptPet(petName) {
+      adoptionCount++;
+      document.getElementById("adoptMessage").innerHTML =
+        "You adopted: <b>" + petName + "</b>";
+      document.getElementById("adoptMessage").classList.remove("hidden");
+      document.getElementById("counter").innerText =
+        "Total Adoptions: " + adoptionCount;
+    }
+
+//filtrimi
+    function filterPets(type) {
+      let cards = document.querySelectorAll("#adopt .card");
+      cards.forEach(function(card) {
+        if (type === "all") {
+          card.style.display = "block";
+        } else if (card.classList.contains(type)) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+
+
+
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+
+
+
+const generateBtn = document.querySelector(".btn-generate");
+const generatedInput = document.getElementById("generatedPassword");
+const copyIcon = document.querySelector("#signup .fa-copy");
+
+generateBtn.addEventListener("click", generatePassword);
+copyIcon.addEventListener("click", copyPassword);
+
+function generatePassword(){
+  const chars = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()_+";
+  let password = "";
+  for(let i=0;i<14;i++){ 
+    password += chars[Math.floor(Math.random()*chars.length)]; 
+  }
+  generatedInput.value = password;
+}
+
+function copyPassword(){
+  if(generatedInput.value) return;
+  navigator.clipboard.writeText(generatedInput.value);
+  alert("Password copied! ");
+}
+
+
+
+    let slideIndex = 0;
+    const slides = ["Adopt a Dog", "Adopt a Cat", "Adopt a Rabbit", "Give them a home!"];
+    function showSlide() {
+      document.getElementById("slideshow").innerText = slides[slideIndex];
+      slideIndex++;
+      if (slideIndex >= slides.length) slideIndex = 0;
+    }
+    showSlide();
+    setInterval(showSlide, 2000);
+
+
+
+
+
+
+//sign up
+    function createAccount(){
+  const name = document.getElementById("signupName").value;
+  const email = document.getElementById("signupEmail").value;
+  const password = document.getElementById("signupPassword").value;
+  const message = document.getElementById("signupMessage");
+
+  if(!name || !email || !password){ 
+    alert("Please fill all fields!"); 
+    return false; 
+  }
+
+  message.innerHTML = `Account created successfully, <b>${name}</b>!`;
+  message.classList.remove("hidden");
+
+  alert("Account created successfully! ");
+
+  return false;
+}
+
+
+
+
+
+
+
+    function sendMessage() {
+      let name = document.getElementById("name").value;
+      if (name === "") {
+        alert("Please enter your name!");
+        return false;
+      }
+      alert("Thank you " + name + "!");
+      return false;
+    }
+
+
+
+    const generateBtn = document.querySelector(".btn-generate");
+    const generatedInput = document.getElementBy
+  </script>
+</body>
+</html>
